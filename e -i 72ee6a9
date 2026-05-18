@@ -1,0 +1,27 @@
+[33m815d60c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mproduct/jwt[m[33m)[m clean env secrets
+[33m24331c2[m .env update
+[33m72ee6a9[m[33m ([m[1;31morigin/product/jwt[m[33m)[m report and connection with google
+[33m790293e[m shipped
+[33mb93c5f2[m reset pp
+[33ma9eea54[m reset pp
+[33m34d77a6[m getallorder
+[33m081baf3[m product
+[33mac8a965[m order
+[33m25d74a1[m[33m ([m[1;32mmaster[m[33m, [m[1;32mfeat/jwt[m[33m)[m uploads
+[33md210e26[m delete
+[33m9e33364[m update-work
+[33m19376b7[m product-update
+[33m95840b6[m image
+[33m84b42fa[m getallproduct
+[33m496a3ae[m id and delete
+[33m5380034[m img
+[33mb680961[m float/string update
+[33mc019357[m CORS
+[33m5411be2[m apollo
+[33mb4353f5[m product update
+[33m4773224[m update role
+[33m0b9ae83[m fix
+[33m8759154[m update
+[33me554067[m update code
+[33m6ff030f[m updated  project
+[33mca38163[m test
