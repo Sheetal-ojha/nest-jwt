@@ -6,5 +6,13 @@ export enum PaymentMethod {
   ESEWA = 'ESEWA',
   KHALTI = 'KHALTI',
 }
+export enum PaymentStatus {
+  PENDING = 'PENDING',
+  PAID = 'PAID',
+  FAILED = 'FAILED',
+}
+
+
 
 registerEnumType(PaymentMethod, { name: 'PaymentMethod' });
+registerEnumType(PaymentStatus, { name: 'PaymentStatus' });

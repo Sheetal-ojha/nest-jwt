@@ -42,9 +42,11 @@ type Order {
   order_date: DateTime!
   order_items: [OrderItem!]!
   payment_method: PaymentMethod!
+  payment_status: PaymentStatus!
   shipping_address: String!
   status: OrderStatus!
   total_amount: Float!
+  transaction_id: String
   updated_at: DateTime!
   user: UserEntity!
 }
@@ -76,6 +78,12 @@ enum PaymentMethod {
   CREDIT_CARD
   ESEWA
   KHALTI
+}
+
+enum PaymentStatus {
+  FAILED
+  PAID
+  PENDING
 }
 
 type ProductEntity {

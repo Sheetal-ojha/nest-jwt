@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, Repository } from 'typeorm';
-
+import { PaymentStatus } from './enums/payment.enum';
 import { OrderItem } from './order-item.entity';
 import { ProductEntity } from '../product/product.entity';
 import { UserEntity } from '../users/user.entity';
@@ -165,6 +165,21 @@ export class OrderService {
 }
 
 
+async updatePaymentStatus(
+  orderId: string,
+  status: PaymentStatus,
+  transaction_id?: string,
+): Promise<Order> {
+  const order = await this.orderRepo.findOne({ where: { id: orderId } });
+  if (!order) throw new NotFoundException('Order not found');
+
+  order.payment_status = status;
+  if (transaction_id) order.transaction_id = transaction_id;
+  if (status === PaymentStatus.PAID) order.status = OrderStatus.PROCESSING;
+
+  return this.orderRepo.save(order);
+}
+
 async getProductReportByDateRange(
   from: string,
   to: string,
@@ -195,3 +210,5 @@ async getProductReportByDateRange(
     ),
   }));
 }}
+
+
