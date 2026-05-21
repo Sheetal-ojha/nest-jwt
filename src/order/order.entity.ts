@@ -13,6 +13,7 @@ import { UserEntity } from '../users/user.entity';
 import { OrderItem } from './order-item.entity';
 import { OrderStatus, } from './enums/order.enum'; 
 import { PaymentMethod } from './enums/payment.enum';
+import { PaymentStatus } from './enums/payment.enum';
 
 @ObjectType()
 @Entity()
@@ -40,6 +41,21 @@ export class Order {
   @Field(() => PaymentMethod)
   @Column({ type: 'enum', enum: PaymentMethod, default: PaymentMethod.CASH_ON_DELIVERY })
   payment_method!: PaymentMethod;
+
+@Field(()=> PaymentStatus)
+@Column({
+  type: 'enum',
+  enum: PaymentStatus,
+  default:'PENDING',
+  nullable:true
+})
+payment_status!: PaymentStatus;
+
+
+
+@Field({nullable:true})
+@Column({nullable:true})
+transaction_id?:string;
 
   @Field()
   @CreateDateColumn()
